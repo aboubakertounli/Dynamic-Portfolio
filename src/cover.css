@@ -1,0 +1,507 @@
+.hero,
+#projects {
+  overflow: clip;
+  position: relative;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 58% 34%, #242424, #101010 38%, #060606 72%);
+}
+.hero {
+  min-height: max(610px, 100svh);
+  display: grid;
+  place-items: center;
+}
+.hero::before,
+#projects::before,
+.sheet::after,
+footer::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: url('/grain.svg');
+  opacity: 0.18;
+}
+.hero::before,
+#projects::before {
+  mix-blend-mode: soft-light;
+  opacity: 0.94;
+}
+.selection h1 {
+  position: absolute;
+  inset: 0;
+}
+.hero-inner {
+  position: relative;
+  width: 100%;
+  padding-block: 116px 100px;
+}
+.distortion {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.distortion canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+[data-offscreen] .tool-anchor svg,
+[data-offscreen] .floating-page,
+[data-offscreen] .mouse::before,
+[data-offscreen] .hint {
+  animation-play-state: paused;
+}
+.signature {
+  --signature-start: translate(-69%, -126%) rotate(-7deg) scale(1.64);
+  position: absolute;
+  right: 3.5cqw;
+  bottom: 1.65cqw;
+  color: var(--acid);
+  width: 39cqw;
+  transform-origin: center;
+  transform: rotate(-7deg);
+  filter: drop-shadow(0 2px 4px #0006);
+  animation: settle-signature 2.22s both;
+}
+.signature:disabled {
+  cursor: default;
+}
+.signature svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.signature path {
+  stroke-dasharray: 1;
+  animation: write-stroke linear both;
+}
+.signature path:last-child {
+  stroke-width: 2.25;
+  animation-timing-function: ease-out;
+}
+.signature path:nth-child(2),
+.signature path:nth-child(6) {
+  stroke-width: 2.2;
+}
+@keyframes write-stroke {
+  from {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  1% {
+    opacity: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+@keyframes settle-signature {
+  0%,
+  60% {
+    transform: var(--signature-start);
+    animation-timing-function: cubic-bezier(0.7, 0, 0.14, 1);
+  }
+  100% {
+    transform: translate(0, 0) rotate(-7deg) scale(1);
+  }
+}
+@keyframes ink-type {
+  from {
+    opacity: 0;
+    filter: blur(14px);
+    translate: 0 22%;
+    clip-path: inset(0 0 95%);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    translate: 0 0;
+    clip-path: inset(-8%);
+  }
+}
+.discipline {
+  animation: enter-type 0.78s 1.52s both;
+}
+.sculpture {
+  animation: enter-type 0.8s 1.57s both;
+}
+.word > span:nth-child(2):not(.sculpture) {
+  animation-delay: 1.5s;
+}
+.selection {
+  animation: draw-frame 0.75s 1.34s both;
+}
+.selection .grip {
+  animation: enter-type 0.55s 1.45s both;
+}
+@keyframes draw-frame {
+  from {
+    border-color: transparent;
+  }
+  to {
+    border-color: #fafafa96;
+  }
+}
+.stage {
+  margin: auto;
+  width: min(77vw, 1320px, 139svh);
+  container-type: inline-size;
+}
+.selection {
+  border: 1px dashed #fafafa96;
+  height: 32cqw;
+  position: relative;
+  touch-action: pan-y;
+  user-select: none;
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.selection.dragging {
+  transition: none;
+}
+.discipline {
+  position: absolute;
+  top: 4.4cqw;
+  left: 6.15cqw;
+  color: #f9f9f9;
+  font:
+    500 2.03cqw/1.15 Space,
+    sans-serif;
+  letter-spacing: -0.04em;
+}
+.discipline span {
+  color: var(--acid);
+}
+.word {
+  display: flex;
+  align-items: baseline;
+  position: absolute;
+  top: 5.6cqw;
+  left: 50%;
+  transform: translateX(-50%);
+  font:
+    800 20.3cqw/1 Poppins,
+    sans-serif;
+  letter-spacing: -0.028em;
+  white-space: nowrap;
+  padding-right: 0.028em;
+}
+.word > span:not(.sculpture) {
+  position: relative;
+  color: transparent;
+  background:
+    url('/grain.svg'), linear-gradient(147deg, #fff 6%, #eee 19%, #6a6a6a 51%, #f9f9f9 82%, white);
+  background-blend-mode: overlay;
+  background-clip: text;
+  -webkit-background-clip: text;
+  padding-inline: 0.05em 0.09em;
+  margin-inline: -0.05em -0.09em;
+  padding-block: 0.08em;
+  margin-block: -0.08em;
+  animation: ink-type 0.9s 1.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.word > span:first-child i {
+  font-style: normal;
+  letter-spacing: 0.002em;
+}
+.word > span:nth-child(2) {
+  translate: 0.012em 0;
+}
+.word > span:last-child:not(.sculpture) {
+  background-image: url('/grain.svg'), linear-gradient(120deg, #f1f1f1 7%, #888 47%, #fff 82%);
+  animation-delay: 1.61s;
+}
+.sculpture {
+  display: inline-flex;
+  position: relative;
+  width: 0.69em;
+  height: 0.57em;
+  margin: 0 0.01em 0 0.047em;
+  top: -0.013em;
+  align-self: baseline;
+  filter: drop-shadow(0 0 13px #beff191f);
+}
+.sculpture canvas {
+  position: absolute;
+  width: 117%;
+  aspect-ratio: 1;
+  max-width: none;
+  height: auto;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+}
+.sculpture:has(canvas:not(.ready))::before {
+  content: '';
+  position: absolute;
+  inset: -13% -2%;
+  background: conic-gradient(
+    from 25deg,
+    #999,
+    white,
+    black,
+    silver,
+    white,
+    #181818,
+    var(--acid),
+    #eee,
+    #252525,
+    #999
+  );
+  border-radius: 50%;
+  mask-image: radial-gradient(closest-side, transparent 45%, black 47%);
+}
+.grip {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  touch-action: none;
+  cursor: nwse-resize;
+}
+.grip::before {
+  content: '';
+  width: clamp(8px, 1cqw, 14px);
+  aspect-ratio: 1;
+  background: white;
+  transition:
+    background 0.2s,
+    scale 0.2s;
+}
+.grip:is(:hover, :focus-visible)::before,
+.dragging .grip::before {
+  background: var(--acid);
+  scale: 1.3;
+}
+.grip-1,
+.grip-5 {
+  cursor: ns-resize;
+}
+.grip-2,
+.grip-6 {
+  cursor: nesw-resize;
+}
+.grip-3,
+.grip-7 {
+  cursor: ew-resize;
+}
+.hint {
+  position: absolute;
+  left: calc(50% + 7px);
+  top: calc(50% + 7px);
+  display: flex;
+  align-items: start;
+  transform: rotate(-5deg);
+  animation: float-hint 4s infinite ease-in-out;
+}
+.hint svg {
+  width: clamp(22px, 2.5cqw, 38px);
+  height: auto;
+  rotate: 4deg;
+}
+.hint b {
+  margin: clamp(18px, 2cqw, 33px) 0 0 -4px;
+  background: var(--acid);
+  color: #101010;
+  font-size: clamp(11px, 1.2cqw, 15px);
+  font-weight: 750;
+  white-space: nowrap;
+  padding: 5px 11px;
+  border-radius: 2px 7px 7px 7px;
+}
+.dragging .hint {
+  animation: none;
+}
+.enlarged .hint b {
+  margin-left: -54px;
+  margin-top: 32px;
+  border-radius: 7px 2px 7px 7px;
+}
+.actions {
+  gap: 16px;
+  margin-top: clamp(42px, 6.2svh, 74px);
+  animation: enter-type 0.75s 1.72s both;
+}
+@keyframes enter-type {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+  }
+  to {
+    opacity: 1;
+    translate: 0;
+  }
+}
+@keyframes float-hint {
+  50% {
+    translate: 4px 6px;
+  }
+}
+
+.sheet {
+  --line: #16161640;
+  --accent: #4a6a00;
+  --muted: #535353;
+  position: relative;
+  isolation: isolate;
+  background: #f5f4ef;
+  color: #111;
+}
+.sheet::after {
+  z-index: -1;
+  border-radius: inherit;
+}
+main {
+  overflow: clip;
+}
+.sheet .circle {
+  border-color: #19191955;
+}
+.sheet .circle:hover {
+  color: #111;
+}
+.sheet .row:hover {
+  color: #486300;
+}
+.sheet .heading {
+  border-bottom: 1px dashed #12121293;
+  padding-bottom: clamp(20px, 3vw, 44px);
+  position: relative;
+}
+.sheet .heading::before,
+.sheet .heading::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  width: 11px;
+  height: 11px;
+  background: #131313;
+}
+.sheet .heading::after {
+  left: auto;
+  right: 0;
+}
+.heading > div,
+footer .wrap > div:first-child {
+  position: relative;
+}
+.note {
+  position: absolute;
+  top: -0.31em;
+  left: 0;
+  font:
+    400 clamp(43px, 5vw, 83px)/1 'Mrs Saint Delafield',
+    cursive;
+  transform: rotate(-8deg);
+  color: var(--accent);
+}
+.sheet .note {
+  color: #638b00;
+}
+.sheet .heading h2 {
+  color: #0a0a0a;
+}
+.sheet .heading h2 span {
+  color: #8ab414;
+}
+.sheet .heading .text-link {
+  align-self: center;
+}
+.sheet .row > svg {
+  transition: transform 0.3s;
+}
+.sheet .row:not(.experience):hover > svg {
+  transform: rotate(12deg) scale(1.14);
+}
+footer {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+footer::before {
+  z-index: -1;
+}
+
+@media (max-width: 960px) {
+  .stage {
+    width: 81vw;
+  }
+  .hint {
+    left: calc(50% - 12px);
+    transform: rotate(6deg);
+  }
+  .hint b {
+    margin-left: -30px;
+    margin-top: 25px;
+  }
+  .hint svg {
+    rotate: 19deg;
+  }
+}
+@media (max-width: 680px) {
+  .signature {
+    width: 79cqw;
+    bottom: 1.9cqw;
+    right: 6cqw;
+    --signature-start: translate(-5%, -205%) rotate(-8deg) scale(1.18);
+  }
+  .stage {
+    width: 84vw;
+  }
+  .selection {
+    height: 92cqw;
+  }
+  .discipline {
+    font-size: 4.25cqw;
+    top: 7.3cqw;
+    left: 7.6cqw;
+  }
+  .word {
+    font-size: 35cqw;
+    top: 14cqw;
+    flex-wrap: wrap;
+    width: 2.55em;
+    line-height: 0.88;
+    justify-content: center;
+  }
+  .word > span:first-child {
+    flex-basis: 100%;
+    text-align: center;
+  }
+
+  .hint {
+    left: calc(50% - 13px);
+    top: calc(50% + 6px);
+  }
+  .hint b {
+    margin-left: -62px;
+    margin-top: 23px;
+    border-radius: 6px 0 6px 6px;
+  }
+  .hint svg {
+    rotate: 21deg;
+  }
+  .hero .actions {
+    margin-top: 79px;
+  }
+  .note {
+    top: -0.34em;
+  }
+  footer .note {
+    top: -0.63em;
+  }
+  .sheet .heading .text-link {
+    align-self: end;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sculpture canvas {
+    cursor: default;
+  }
+}

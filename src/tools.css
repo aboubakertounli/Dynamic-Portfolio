@@ -1,0 +1,190 @@
+.stage {
+  position: relative;
+}
+.tool-sky {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  --gap: clamp(44px, calc(21svh - 8cqw - 36px), 124px);
+  --unit: clamp(34px, min(3.45vw, 5.85svh), 65px);
+  --travel: clamp(14px, 2.5vw, 45px);
+  animation: tools-in 1.3s 0.78s backwards;
+}
+.tool-anchor {
+  position: absolute;
+  width: calc(var(--unit) * var(--depth));
+  height: auto;
+  transform: translate(-50%, -50%);
+  opacity: calc(0.58 * var(--depth));
+}
+.tool-anchor > div {
+  transition:
+    transform 0.45s cubic-bezier(0.21, 0.68, 0.24, 1),
+    filter 0.35s;
+}
+.tool-anchor svg {
+  width: 100%;
+  height: auto;
+  fill: url(#tool-steel);
+  filter: drop-shadow(0 2px 1px #08080880);
+  transform: rotate(var(--angle));
+  animation: orbit var(--period) ease-in-out var(--phase) infinite;
+}
+.tool-react {
+  left: 5%;
+  top: calc(-1.06 * var(--gap));
+}
+.tool-js {
+  left: 32%;
+  top: calc(-0.83 * var(--gap));
+}
+.tool-tensorflow {
+  left: 65%;
+  top: calc(-1.14 * var(--gap));
+}
+.tool-github {
+  left: 92%;
+  top: calc(-1.03 * var(--gap));
+}
+.tool-python {
+  left: -8.1%;
+  top: 57%;
+}
+.tool-resolve {
+  left: 108%;
+  top: 38%;
+}
+.tool-laravel {
+  left: 1%;
+  top: calc(100% + 10svh);
+}
+.tool-tailwind {
+  left: 21%;
+  top: calc(100% + 14svh);
+}
+.tool-node {
+  left: 79%;
+  top: calc(100% + 9svh);
+}
+.tool-torch {
+  left: 96%;
+  top: calc(100% + 15svh);
+}
+.tool-react svg,
+.tool-resolve svg,
+.tool-node svg {
+  fill: url(#tool-green);
+}
+.tool-python,
+.tool-github {
+  opacity: 0.72;
+}
+.tool-js svg,
+.tool-torch svg {
+  filter: blur(0.85px);
+}
+.tool-python svg,
+.tool-node svg,
+.tool-js svg {
+  animation-direction: reverse;
+}
+@keyframes tools-in {
+  from {
+    opacity: 0;
+    scale: 1.12;
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+    filter: none;
+  }
+}
+@keyframes orbit {
+  0%,
+  100% {
+    transform: translate(calc(-0.75 * var(--travel)), -0.12em) rotate(var(--angle)) scale(0.94);
+  }
+  28% {
+    transform: translate(calc(0.3 * var(--travel)), calc(-0.34 * var(--travel)))
+      rotate(calc(var(--angle) + 18deg)) scale(1.06);
+  }
+  54% {
+    transform: translate(var(--travel), 0.25em) rotate(calc(var(--angle) + 7deg)) scale(1);
+  }
+  79% {
+    transform: translate(-0.5em, calc(0.43 * var(--travel))) rotate(calc(var(--angle) - 12deg))
+      scale(0.88);
+  }
+}
+@media (max-width: 960px) {
+  .tool-sky {
+    --travel: 1.7vw;
+  }
+  .tool-python {
+    left: -6%;
+  }
+  .tool-resolve {
+    left: 106%;
+  }
+  .tool-node {
+    left: 88%;
+  }
+  .tool-laravel {
+    left: 12%;
+  }
+  .tool-torch,
+  .tool-tailwind {
+    display: none;
+  }
+}
+@media (max-width: 680px) {
+  .tool-sky {
+    --unit: clamp(25px, 7.7vw, 37px);
+    --travel: 3.5vw;
+    --gap: clamp(34px, calc(22svh - 23cqw - 47px), 85px);
+  }
+  .tool-tensorflow,
+  .tool-node {
+    display: none;
+  }
+  .tool-react {
+    left: 7%;
+    top: calc(-1 * var(--gap));
+  }
+  .tool-python {
+    left: 49%;
+    top: calc(-1.08 * var(--gap));
+  }
+  .tool-github {
+    left: 91%;
+    top: calc(-0.96 * var(--gap));
+  }
+  .tool-resolve {
+    left: 43%;
+    top: calc(100% + 38px);
+  }
+  .tool-laravel {
+    left: 8%;
+    top: calc(100% + 40px);
+  }
+  .tool-js {
+    left: 69%;
+    top: calc(100% + 40px);
+  }
+}
+@media (max-height: 690px) and (min-width: 681px) {
+  .tool-sky {
+    --unit: clamp(29px, 4.8svh, 38px);
+    --travel: 1.8vw;
+    --gap: clamp(35px, calc(21svh - 8cqw - 36px), 75px);
+  }
+}
+@media (max-height: 590px) and (min-width: 681px) {
+  .tool-torch,
+  .tool-tailwind,
+  .tool-node,
+  .tool-laravel {
+    display: none;
+  }
+}

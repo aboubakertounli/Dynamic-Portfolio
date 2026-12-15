@@ -1,0 +1,216 @@
+#services {
+  padding: clamp(118px, 15svh, 164px) 0 clamp(76px, 9svh, 118px);
+  background: linear-gradient(#060707, #0c0e0e 45%, #0b0b11 85%, #080809);
+  scroll-margin-top: 0;
+  border-top: 0;
+  overflow: clip;
+}
+#services .heading { margin-bottom: clamp(18px, 3svh, 42px) }
+#services .heading h2 { font-size: clamp(52px, min(6.6vw, 9svh), 105px) }
+#services .note {
+  top: -.43em;
+  font-size: clamp(40px, min(4.6vw, 6.4svh), 76px);
+  white-space: nowrap;
+}
+.service {
+  --tint: var(--acid);
+  display: grid;
+  grid-template-columns: 38fr 57fr;
+  align-items: center;
+  gap: 5%;
+  padding-block: clamp(16px, 2vw, 36px) clamp(58px, 6vw, 110px);
+}
+.service.ai {
+  --tint: #c29cff;
+  grid-template-columns: 57fr 38fr;
+  border-top: 1px solid #ffffff26;
+  padding-block: clamp(58px, 6vw, 110px) 16px;
+}
+.service.ai .service-demo { grid-area: 1/1 }
+.service :focus-visible { outline-color: var(--tint); outline-offset: 3px }
+.service-copy .meta, .service-copy h3 span { color: var(--tint) }
+.service-copy h3 {
+  font: 600 clamp(38px, 4.6vw, 76px)/1.02 Space, sans-serif;
+  letter-spacing: -.065em;
+  margin: 18px 0;
+  text-wrap: balance;
+}
+.service-copy p {
+  color: #bec0c2;
+  font-size: clamp(16px, 1.22vw, 20px);
+  line-height: 1.65;
+  max-width: 43ch;
+}
+.service-actions, .service-actions > *, .demo-bar, .demo-bar button {
+  display: flex;
+  align-items: center;
+}
+.service-actions {
+  gap: clamp(18px, 2vw, 34px);
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
+.service-actions > *, .demo-bar button {
+  gap: 9px;
+  font-size: 14px;
+  min-height: 46px;
+  font-weight: 700;
+}
+.service-actions svg, .demo-bar svg { width: 18px; height: 18px; transition: transform .35s }
+.service-actions a {
+  border-radius: 99px;
+  color: #111;
+  background: var(--tint);
+  padding-inline: 21px;
+}
+.service-actions a:hover { transform: translateY(-2px); background: white }
+.service-actions button:hover { color: var(--tint) }
+.service-actions button:hover svg { transform: translate(3px, -3px) }
+
+.service-demo {
+  color: var(--tint);
+  min-width: 0;
+  position: relative;
+  isolation: isolate;
+}
+.service-demo::before, .service-demo::after {
+  content: '';
+  position: absolute;
+  inset: -16% -22% -7%;
+  background: radial-gradient(ellipse, color-mix(in srgb, var(--tint) 15%, transparent), transparent 68%);
+  z-index: -1;
+  pointer-events: none;
+}
+.service-demo::after {
+  background: radial-gradient(color-mix(in srgb, var(--tint) 30%, transparent) 1px, transparent 1px) center / 18px 18px;
+  mask-image: radial-gradient(ellipse, black 25%, transparent 71%);
+}
+.web-stage, .workshop, .bot-stage {
+  display: block;
+  width: 100%;
+  aspect-ratio: 800/520;
+  user-select: none;
+  overflow: visible;
+}
+.web-stage { touch-action: pan-y pinch-zoom }
+.demo-bar {
+  width: 90%;
+  margin: 18px auto 0;
+  justify-content: center;
+  gap: clamp(10px, 1.3vw, 22px);
+  color: white;
+  font-size: 14px;
+}
+.demo-bar button { flex-shrink: 0; justify-content: center }
+.demo-bar .demo-arrow {
+  border: 1px solid #ffffff40;
+  border-radius: 50%;
+  width: 42px;
+  min-height: 42px;
+}
+.demo-arrow:is(:hover,:focus-visible) { background: var(--tint); color: #090909 }
+.demo-bar .example-name {
+  width: 18ch;
+  text-align: center;
+  line-height: 1.2;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.demo-replay { color: var(--tint); margin-left: 12px }
+.demo-replay:hover svg { transform: rotate(-120deg) }
+@media (prefers-reduced-motion: reduce) {
+  .demo-bar .swarm-pause, .demo-bar .demo-replay { display: none }
+}
+.ai-demo label { font: 500 14px Plex, monospace; white-space: nowrap }
+.ai-demo input {
+  width: 34%;
+  min-width: 48px;
+  cursor: ew-resize;
+  appearance: none;
+  border: none;
+  height: 44px;
+  background: linear-gradient(to right, var(--tint) var(--fill), #464249 var(--fill)) center / 100% 4px no-repeat;
+}
+.ai-demo input::-webkit-slider-thumb {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--tint);
+  box-shadow: 0 0 14px #c8a4ff94;
+}
+.ai-demo input::-moz-range-thumb {
+  background: var(--tint);
+  border: 0;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+}
+
+.swarm-pause { width: 36px; color: #ced6df }
+.swarm-pause:hover { color: var(--tint) }
+.web-demo .demo-replay { margin-left: 0 }
+.web-demo .demo-bar { width: 100% }
+.web-demo .example-name { min-width: 0 }
+.service[data-active="false"] * { animation-play-state: paused !important }
+.bot-eyes { animation: blink-bot 4.6s var(--delay, 0s) infinite }
+.beacon { animation: signal 1.8s var(--delay, 0s) ease-in-out infinite }
+@keyframes hover-bot { 50% { transform: translateY(-9px) } }
+@keyframes blink-bot {
+  0%,44%,49%,100% { transform: scaleY(1) }
+  46% { transform: scaleY(.08) }
+}
+@keyframes signal { 50% { opacity: .48 } }
+
+.prediction-robot { animation: hover-bot 4.2s ease-in-out infinite }
+.robot-head { transform: rotate(var(--nod, 0deg)); transition: transform .48s ease-out }
+.robot-gaze { transform: translate(var(--look-x, 6px),var(--look-y, 0px)); transition: transform .22s ease-out }
+.robot-arm { transform-origin: 136px 297px; animation: sway-hand 4.2s ease-in-out infinite }
+@keyframes sway-hand { 50% { transform: rotate(9deg) } }
+.data-stream { animation: scan-data 1s linear infinite }
+@keyframes scan-data { to { stroke-dashoffset: -51 } }
+.projection { transform-origin: 463px 326px; animation: cast .65s ease-out both }
+@keyframes cast {
+  from { opacity: 0; transform: scale(.15, .03) }
+  to { opacity: 1; transform: none }
+}
+.series { animation: scan-orders 1.5s .36s ease-out both }
+@keyframes scan-orders {
+  from { clip-path: inset(0 52% 0 0) }
+  to { clip-path: inset(0 0 0 0) }
+}
+.prediction { animation: predict .48s 1.45s both }
+.order-total { animation: update-total .25s ease-out }
+@keyframes update-total {
+  from { fill: var(--tint); transform: translateY(4px) }
+  to { fill: white; transform: none }
+}
+@keyframes predict {
+  from { opacity: 0; transform: translateY(12px) }
+  to { opacity: 1; transform: none }
+}
+@media (max-width: 935px) {
+  #services .wrap { max-width: 620px }
+  #services .heading { margin-bottom: 40px }
+  .service, .service.ai { grid-template-columns: minmax(0, 1fr); gap: 20px }
+  .service .service-demo { grid-area: 1/1 }
+  .service-copy p { max-width: none }
+  .service-copy h3 { margin: 12px 0; font-size: clamp(34px, 7vw, 48px) }
+  .service-actions { margin-top: 20px }
+  .demo-bar { width: 100%; margin-top: 10px }
+}
+@media (max-width: 520px) {
+  .demo-bar, .demo-bar button, .ai-demo label { font-size: 12px; gap: 6px }
+  .demo-bar .demo-arrow { min-height: 36px; width: 36px }
+  .demo-replay { margin-left: 4px }
+  .service-actions > * { font-size: 13px; gap: 7px }
+  .service-actions a { padding-inline: 14px }
+  .service-actions { gap: 14px }
+  .service-copy p { font-size: 15px }
+  .service-copy .meta { font-size: 11px }
+  .service-demo::after { background-size: 12px 12px }
+  .bot-stage, .web-stage { width: 108%; margin-inline: -4% }
+}
+@media (prefers-reduced-motion: reduce) {
+  .demo-bar .demo-replay, .demo-bar .swarm-pause { display: none }
+}

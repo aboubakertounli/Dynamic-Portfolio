@@ -1,0 +1,206 @@
+.db {
+  --stroke: #303131;
+  --sub: #adafaf;
+  background: radial-gradient(ellipse at 48% 0%, #1d201a, transparent 55%), #0b0c0c;
+  min-height: 100svh;
+  padding: 0 5% 4rem;
+  font-size: 15px;
+  color: white;
+}
+.db-bar, .db-brand, .db button, .db-actions, .db a, .db-title, .db-tabs, .db-tools,
+.db-tools label, .db-edit, .db-buttons, .db-form-head, .db-upload span, .db-kicker, .db [role=status] {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+.db-bar, .db-title, .db-tools, .db-form-head { justify-content: space-between }
+.db-bar {
+  height: 84px;
+  border-bottom: 1px solid var(--stroke);
+  font-weight: 650;
+}
+.db-brand img { width: 42px; margin-right: 10px }
+.db-brand span { color: #777 }
+.db-actions { gap: 24px; font-size: 14px }
+.db-actions button { color: var(--sub) }
+.db a:hover, .db button:not(.db-primary):hover { color: var(--acid) }
+.db h1 {
+  font: 800 clamp(42px, 5vw, 72px)/1.15 Poppins, sans-serif;
+  letter-spacing: -.055em;
+  margin: 10px 0 0;
+}
+.db h1 span, .db [role=status], .db-kicker { color: var(--acid) }
+.db-kicker { font: 13px Plex, monospace }
+.db > p { width: fit-content; margin: 40px auto }
+.db p { color: var(--sub); line-height: 1.6 }
+.db [role=alert], .db .db-remove { color: #ff9b91 }
+.db button { justify-content: center; font-weight: 650 }
+.db button:disabled { opacity: .6; cursor: wait }
+.db .db-primary {
+  background: var(--acid);
+  color: #0b0c0c;
+  padding: 0 23px;
+  min-height: 48px;
+  border-radius: 40px;
+}
+.db .db-primary:hover { background: #d6ff79 }
+.db label { display: block; font-size: 14px; font-weight: 620; min-width: 0 }
+.db input:not([type=checkbox]), .db textarea, .db select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin-top: 7px;
+  color: #fff;
+  background: #101111;
+  border: 1px solid #404242;
+  padding: 11px 14px;
+  border-radius: 10px;
+  font: 500 15px/1.5 Manrope, sans-serif;
+  outline-offset: 1px;
+  color-scheme: dark;
+}
+.db textarea { resize: vertical }
+.db input::placeholder, .db textarea::placeholder { color: #939595 }
+.db .access {
+  width: min(948px,100%);
+  margin: max(5vh, (100svh - 650px) / 2) auto 0;
+  display: grid;
+  grid-template-columns: 46% 54%;
+  background: #171818;
+  overflow: hidden;
+  border-radius: 28px;
+  border: 1px solid var(--stroke);
+}
+.access-art {
+  background: radial-gradient(#ffffff18 1px,transparent 1px) 0 0 / 14px 14px,
+    radial-gradient(ellipse at 35% 40%, #313630, #101110 76%);
+  border-right: 1px solid var(--stroke);
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+.access-art .sculpture {
+  width: 68%;
+  height: auto;
+  aspect-ratio: 1;
+  align-self: center;
+  top: -7%;
+  margin: 0;
+  animation: none;
+}
+.access-art > span:last-child {
+  color: var(--acid);
+  position: absolute;
+  bottom: 7%;
+  font: 44px/1 'Mrs Saint Delafield', cursive;
+  transform: rotate(-6deg);
+}
+.access form { padding: clamp(28px, 5vw, 62px) }
+.access h1 { font-size: 54px }
+.access form p { margin: 8px 0 28px; max-width: 35ch }
+.access label { margin-top: 18px }
+.access .db-primary { width: 100%; margin-top: 28px }
+.db-password { position: relative }
+.db-password button { position: absolute; inset: 0 0 0 auto; width: 46px; color: var(--sub) }
+.db #pass { padding-right: 46px }
+.db-library { max-width: 1090px; margin: 60px auto }
+.db-title { align-items: end; margin-bottom: 44px }
+.db-title button { margin-bottom: 5px }
+.db-tabs { gap: 32px; border-bottom: 1px solid var(--stroke) }
+.db-tabs button {
+  color: var(--sub);
+  padding: 0 0 16px;
+  border-bottom: 2px solid transparent;
+}
+.db-tabs button[aria-pressed=true] { color: var(--acid); border-color: currentColor }
+.db-tabs span { font: 12px Plex, monospace; border-radius: 6px; padding: 3px 7px; background: #ffffff10 }
+.db-tools { margin: 24px auto; flex-wrap: wrap }
+.db-tools label { display: flex; width: min(100%,350px); position: relative }
+.db-tools label svg { position: absolute; left: 15px; color: var(--sub) }
+.db-tools input[type=search] { padding-left: 44px; margin: 0; border-color: var(--stroke) }
+.db-table { border: 1px solid var(--stroke); border-radius: 18px; overflow: hidden; background: #151616 }
+.db-table p { padding: 30px }
+.db .db-row {
+  display: grid;
+  grid-template-columns: 88px minmax(0,1fr) minmax(100px,auto) 74px;
+  gap: 22px;
+  width: 100%;
+  text-align: left;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--stroke);
+}
+.db .db-row:hover { background: #1d201d }
+.db .db-row:last-child { border-bottom: 0 }
+.db-thumbnail {
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 56px;
+  background: #242626;
+  color: var(--acid);
+  border-radius: 9px;
+  overflow: hidden;
+}
+.db-thumbnail img { width: 100%; height: 56px; object-fit: cover }
+.db-name { font: 600 18px/1.4 Space, sans-serif; overflow-wrap: anywhere }
+.db-name span { display: block; color: var(--sub); font: 500 13px Manrope; margin-top: 4px }
+.db-date { font: 13px Plex, monospace; color: var(--sub); text-align: right; max-width: 190px; overflow-wrap: anywhere }
+.db-edit { font-size: 14px; justify-self: end }
+html:has(.db dialog[open]) { overflow: hidden }
+.db dialog {
+  scroll-padding-block: 84px 110px;
+  width: min(680px, 95vw);
+  max-height: 92dvh;
+  margin: auto;
+  color: white;
+  background: #191a1a;
+  border: 1px solid #414242;
+  border-radius: 22px;
+}
+.db dialog::backdrop { background: #000b; backdrop-filter: blur(6px) }
+.db-form-head, .db-buttons { background: #191a1a; padding: 19px 28px; position: sticky; z-index: 1 }
+.db-form-head { top: 0; border-bottom: 1px solid var(--stroke) }
+.db-form-head h2 { font: 650 26px Space; letter-spacing: -.04em; margin: 0 }
+.db-fields:not([hidden]) { display: grid; grid-template-columns: 1fr 1fr; padding: 24px 28px; gap: 15px }
+.db-wide { grid-column: 1/-1 }
+.db-buttons { bottom: 0; border-top: 1px solid var(--stroke); justify-content: end; gap: 20px; flex-wrap: wrap }
+.db-buttons .db-remove { margin-right: auto }
+.db dialog p { padding: 0 28px 18px; overflow-wrap: anywhere }
+.db dialog .db-warning { padding: 28px }
+.db-upload span { flex-wrap: wrap }
+.db-upload em { color: var(--sub); font: 12px Plex }
+.db-upload input::file-selector-button { cursor: pointer; color: var(--acid); margin-right: 16px }
+.db-upload input[type=checkbox] { accent-color: var(--acid) }
+.db-upload .db-check { margin-top: 10px }
+.db-upload .db-check input { margin-right: 6px }
+.db .db-upload p { margin-top: 8px; padding: 0; font-size: 13px }
+@media (max-width:760px) {
+  .db { padding-inline: 4% }
+  .db-bar { height: 70px; font-size: 12px }
+  .db-brand { gap: 5px }
+  .db-brand img { width: 27px; margin-right: 2px }
+  .db-actions { font-size: 12px; gap: 12px }
+  .db-actions button span, .db-edit span, .access-art { display: none }
+  .db .access { display: block; max-width: 440px; margin-top: 10svh }
+  .db-library { margin-top: 34px }
+  .db-title { align-items: start; flex-direction: column; margin-bottom: 25px; gap: 18px }
+  .db .db-primary { padding-inline: 16px; min-height: 44px }
+  .db-tabs { font-size: 13px; gap: 0; justify-content: space-between }
+  .db-tabs button { gap: 4px }
+  .db-tabs span { padding: 2px 4px }
+  .db-tools { margin: 16px 0 }
+  .db .db-row { grid-template-columns: 54px 1fr 22px; gap: 5px 12px; padding: 16px 13px }
+  .db-name { font-size: 16px }
+  .db-thumbnail { width: 54px; height: 46px; grid-row: 1/3 }
+  .db-thumbnail img { height: 46px }
+  .db-edit { grid-column: 3; grid-row: 1/3 }
+  .db-date { grid-column: 2; text-align: left; font-size: 12px }
+  .db-fields:not([hidden]) { grid-template-columns: 1fr; padding: 18px }
+  .db-form-head, .db-buttons { padding: 14px 18px; gap: 12px; font-size: 13px }
+  .db-form-head h2 { font-size: 23px }
+  .db input:not([type=checkbox]), .db textarea, .db select { font-size: 16px }
+}
+@media (max-width:370px) {
+  .db-tabs span { display: none }
+  .db-brand img { display: none }
+}
