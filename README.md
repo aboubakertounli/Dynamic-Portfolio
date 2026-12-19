@@ -1,6 +1,6 @@
 # Aboubaker Tounli — Portfolio
 
-Personal Cloud & DevOps portfolio adapted from [Adham Al-Rifaie’s portfolio template](https://github.com/AdhamAl-Rifaie/portfolio-template).
+Personal Cloud & DevOps portfolio.
 
 [LinkedIn](https://www.linkedin.com/in/aboubaker-tounli) · [Email](mailto:aboubakertounli@gmail.com)
 
