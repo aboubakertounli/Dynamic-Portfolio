@@ -1,7 +1,7 @@
 ﻿{
-  "name": "portfolio-template",
+  "name": "aboubaker-tounli-portfolio",
   "version": "1.0.0",
-  "description": "Customizable portfolio template",
+  "description": "Aboubaker Tounli — Cloud & DevOps portfolio",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

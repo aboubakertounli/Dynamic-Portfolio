@@ -1,15 +1,19 @@
 ﻿// Coordinates are relative to each site's 800 × 450 homepage preview.
 // One column per cursor, one row per trip from the edge of the stage.
-const layouts = {
-  'sample': [
-    [5, 9, 48, 48, 'logo'], [697, 69, 97, 34, 'menu'], [3, 63, 240, 44, 'h1'],
-    [342, 130, 458, 320, 'img'], [31, 153, 146, 24, 'span'],
-    [28, 222, 220, 47, 'h2'], [724, 19, 55, 28, 'login'], [53, 22, 60, 24, 'link'],
-    [29, 271, 238, 43, 'em'], [0, 111, 796, 10, 'rule'],
-    [28, 318, 265, 40, 'text'], [29, 416, 125, 24, 'button'], [32, 403, 277, 13, 'rule'],
-    [230, 416, 80, 24, 'label'], [0, 442, 342, 8, 'footer'],
-  ],
+const board = [
+  [5, 9, 48, 48, 'logo'], [697, 69, 97, 34, 'menu'], [3, 63, 240, 44, 'h1'],
+  [342, 130, 458, 320, 'img'], [31, 153, 146, 24, 'span'],
+  [28, 222, 220, 47, 'h2'], [724, 19, 55, 28, 'login'], [53, 22, 60, 24, 'link'],
+  [29, 271, 238, 43, 'em'], [0, 111, 796, 10, 'rule'],
+  [28, 318, 265, 40, 'text'], [29, 416, 125, 24, 'button'], [32, 403, 277, 13, 'rule'],
+  [230, 416, 80, 24, 'label'], [0, 442, 342, 8, 'footer'],
+]
 
+const layouts = {
+  sample: board,
+  'azure-cicd': board,
+  'aws-microservices': board,
+  'k8s-healing': board,
 }
 
 const agents = [

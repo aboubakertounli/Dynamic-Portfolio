@@ -1,23 +1,27 @@
-﻿# Portfolio Template
+# Aboubaker Tounli — Portfolio
 
-Adham Al-Rifaie is the original author of this React and Vite portfolio template.
+Personal Cloud & DevOps portfolio adapted from [Adham Al-Rifaie’s portfolio template](https://github.com/AdhamAl-Rifaie/portfolio-template).
 
-[GitHub](https://github.com/AdhamAl-Rifaie) · [LinkedIn](https://www.linkedin.com/in/adham-elrefai-32a87b217/) · [Instagram](https://www.instagram.com/adhamalrifaie/) · [TikTok](https://www.tiktok.com/@adhamalrifaie)
+[LinkedIn](https://www.linkedin.com/in/aboubaker-tounli) · [Email](mailto:aboubakertounli@gmail.com)
 
-## Credit the original author
+## Credit
 
-If you use or adapt this template, credit Adham Al-Rifaie and link back to this repository in your README or site footer.
+Original React / Vite template by [Adham Al-Rifaie](https://github.com/AdhamAl-Rifaie).
 
 ## Run locally
 
-Use Node.js 22.12 or newer. Run `npm ci` and `npm run dev`. Run `npm run build` to generate the static site in `dist/`.
+Use Node.js 22.12 or newer.
 
-## Customize before publishing
+```bash
+npm ci
+npm run dev
+```
 
-Modify the code and replace the sample content with your own resources and URLs.
+Build the static site with `npm run build` (output in `dist/`).
 
-- **About Me portrait.** Put your own image in `public/` and set `portrait` in `src/content.js` to its relative path, such as `./my-portrait.webp`. A tightly cropped portrait with a transparent or dark background works well for the dot effect in `src/DotPortrait.jsx`.
-- **Identity and contact.** Replace the sample name and description in `index.html`, `src/Artboard.jsx`, `src/main.jsx`, and `src/Dashboard.jsx`. Edit your biography in `src/About.jsx`, links in `src/creatorProfiles.js` and `src/main.jsx`, and email and GitHub in `src/content.js`.
-- **Work and documents.** Replace the sample projects, experience, and background in `src/content.js`. Put your own covers, screenshots, papers, certificates, and CV in `public/` and update the corresponding paths. Set `cv` to your own PDF path to show the download button.
-- **Services demo.** Update the project keys in `src/Services.jsx` and matching 800 × 450 screenshot coordinates in `src/swarm.js` to fit your own examples.
-- **Optional dashboard.** Set `email` in `src/content.js`, then run `npm run admin` to create your own password and `npm start` after building. Open `/dashboard` on the Node server. Keep dashboard data and uploads in a private directory outside the repo. You can set `PORTFOLIO_DATA_DIR` for both commands. The shipped template contains no account or data files.
+## Customize
+
+- Portrait: put your photo in `public/` and set `portrait` in `src/content.js`
+- Identity / projects / experience: edit `src/content.js`, `src/About.jsx`, `src/Artboard.jsx`
+- GitHub URL: set `github` in `src/content.js`
+- CV: keep the PDF local; it is not published in this repository

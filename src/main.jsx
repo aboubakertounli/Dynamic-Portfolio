@@ -21,16 +21,16 @@ import Distortion from './Distortion'
 import { Gallery, ProjectDetail } from './Projects'
 import Services from './Services'
 import { Sound } from './Atmosphere'
-import { email, github, cv } from './content'
+import { email, github, linkedin, cv, cvEnabled, hasGithub } from './content'
 import { portfolio, paperLabel } from './portfolio'
 import About from './About'
 import ParticleText from './ParticleText'
 import './styles.css'
 
-const sections = ['Home', 'Projects', 'About', 'Services', 'Experience', 'Research']
+const sections = ['Home', 'Projects', 'About', 'Expertise', 'Experience', 'Research']
 const socials = [
-  ['GitHub', FaGithub, github],
-  ['LinkedIn', FaLinkedinIn, 'https://www.linkedin.com/'],
+  ...(hasGithub ? [['GitHub', FaGithub, github]] : []),
+  ['LinkedIn', FaLinkedinIn, linkedin],
   ...creatorProfiles,
 ]
 function Socials() {
@@ -45,7 +45,7 @@ function Socials() {
   )
 }
 
-function Header() {
+function Header({ sections: navSections = sections }) {
   const [active, setActive] = useState('Home')
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
@@ -60,10 +60,10 @@ function Header() {
     return () => document.removeEventListener('pointerdown', closeOutside)
   }, [open])
   useEffect(() => {
-    const items = [...sections, 'Contact'].map((name) => document.getElementById(name.toLowerCase()))
+    const items = [...navSections, 'Contact'].map((name) => document.getElementById(name.toLowerCase()))
     function track() {
       setScrolled(window.scrollY > 28)
-      const current = items.filter((el) => el.getBoundingClientRect().top <= innerHeight * 0.38)
+      const current = items.filter((el) => el?.getBoundingClientRect().top <= innerHeight * 0.38)
       setActive(
         window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2
           ? 'Contact'
@@ -77,7 +77,7 @@ function Header() {
       window.removeEventListener('scroll', track)
       window.removeEventListener('resize', track)
     }
-  }, [])
+  }, [navSections])
   return (
     <header
       className={scrolled || open ? 'filled' : ''}
@@ -92,11 +92,11 @@ function Header() {
       }}
     >
       <div className="wrap topbar flex items-center justify-between">
-        <a href="#home" aria-label="Your Name home" onClick={() => setOpen(false)}>
+        <a href="#home" aria-label="Aboubaker Tounli home" onClick={() => setOpen(false)}>
           <img className="logo" alt="" src="./mark.svg" />
         </a>
         <nav id="navigation" className={open ? 'opened' : ''} aria-label="Main">
-          {sections.map((name) => (
+          {navSections.map((name) => (
             <a
               key={name}
               aria-current={active === name ? 'location' : undefined}
@@ -144,9 +144,15 @@ function Hero() {
           <a className="pill primary" href="#projects">
             View projects <ArrowDown size={18} />
           </a>
-          {cv && <a className="pill secondary" href={cv} download>
-            Download CV <Download size={17} />
-          </a>}
+          {cv && (cvEnabled ? (
+            <a className="pill secondary" href={cv} download>
+              Download CV <Download size={17} />
+            </a>
+          ) : (
+            <button type="button" className="pill secondary" disabled aria-disabled="true" title="CV download coming soon">
+              Download CV <Download size={17} />
+            </button>
+          ))}
         </div>
       </div>
       <div className="wrap hero-foot flex items-center justify-between">
@@ -182,7 +188,7 @@ function Heading({ name, title, children }) {
       <div>
         <span className="note">
           {
-            { Projects: 'Selected', Services: 'What I offer', About: 'Hello!', Experience: 'My journey', Research: 'Research' }[
+            { Projects: 'Selected', Expertise: 'What I build', About: 'Hello!', Experience: 'My journey', Research: 'Research' }[
               name
             ]
           }
@@ -203,9 +209,11 @@ function Projects({ select, projects }) {
       <Distortion />
       <div className="wrap">
         <Heading name="Projects" title="Projects">
-          <a className="text-link" href={github} target="_blank" rel="noreferrer">
-            GitHub profile <ArrowUpRight size={18} />
-          </a>
+          {hasGithub && (
+            <a className="text-link" href={github} target="_blank" rel="noreferrer">
+              GitHub profile <ArrowUpRight size={18} />
+            </a>
+          )}
         </Heading>
       </div>
       <Gallery select={select} projects={projects} />
@@ -393,13 +401,16 @@ function Contact() {
               {status === 'Copied' ? <Check size={18} /> : <Copy size={18} />}
             </button>
           </div>
+          <p className="contact-meta muted">
+            <a href={linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
+          </p>
           <p role="status" className="text-sm mt-3 h-5">
             {status}
           </p>
         </div>
         <div className="end flex items-center justify-between flex-wrap gap-6">
           <Socials />
-          <span>© {new Date().getFullYear()} Your Name</span>
+          <span>© {new Date().getFullYear()} Aboubaker Tounli</span>
           <a href="#home" className="text-link">
             Back to top <ArrowUp size={17} />
           </a>
@@ -411,6 +422,7 @@ function Contact() {
 
 function App({ gallery, roles, papers }) {
   const [project, setProject] = useState(null)
+  const nav = papers.length ? sections : sections.filter((name) => name !== 'Research')
   // A direct section link can load before React has mounted its target.
   useEffect(() => {
     if (location.hash && !window.scrollY) {
@@ -425,16 +437,16 @@ function App({ gallery, roles, papers }) {
       <a href="#projects" className="skip">
         Skip to projects
       </a>
-      <Header />
+      <Header sections={nav} />
       <main>
         <Hero />
         <Projects select={select} projects={gallery} />
         <About />
         <Services projects={gallery} select={select}>
-          <Heading name="Services" title="Services" />
+          <Heading name="Expertise" title="Expertise" />
         </Services>
         <Experience experience={roles} />
-        <Research select={select} papers={papers} projects={gallery} />
+        {papers.length > 0 && <Research select={select} papers={papers} projects={gallery} />}
       </main>
       <Contact />
       {project !== null && <ProjectDetail projects={gallery} projectState={project} select={select} />}

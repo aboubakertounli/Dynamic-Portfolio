@@ -4,7 +4,7 @@ import { motion, useTransform } from 'motion/react'
 import { useReducedMotion } from './useReducedMotion'
 import { useCarousel, wrap } from './useCarousel'
 import { ArrowLeft, ArrowRight, ArrowUpRight, Download, X, Sparkle, MoveHorizontal } from 'lucide-react'
-import { github } from './content'
+import { github, hasGithub } from './content'
 import { paperLabel } from './portfolio'
 import './projects.css'
 
@@ -176,7 +176,7 @@ function DetailImage({ project }) {
   if (project.video)
     return (
       <video className="showcase w-full rounded-xl" controls playsInline preload="metadata"
-        poster={photo(project)} src={project.video} aria-label="Bold Brand practice storefront walkthrough" />
+        poster={photo(project)} src={project.video} aria-label={project.title + ' walkthrough'} />
     )
   if (project.showcase?.length)
     return <ProjectShowcase slides={project.showcase} website={project.website} />
@@ -259,7 +259,7 @@ export function ProjectDetail({ projectState, select, projects }) {
           </p>
           <h3 id="project-title">{project.title}</h3>
           <p>{project.body}</p>
-          <p>{project.detail}</p>
+          {project.detail && <p>{project.detail}</p>}
           {project.stack && (
             <div className="flex flex-wrap gap-2">
               {project.stack.map((tool) => (
@@ -284,15 +284,17 @@ export function ProjectDetail({ projectState, select, projects }) {
               View GitHub repository <ArrowUpRight size={17} />
             </a>
           )}
-          <a
-            className={project.website ? 'pill primary visit-site' : 'text-link'}
-            href={project.website || project.repository || github}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {project.website ? 'Visit ' + new URL(project.website).hostname : project.repository ? 'View GitHub repository' : 'GitHub profile'}
-            <ArrowUpRight size={17} />
-          </a>
+          {(project.website || project.repository || hasGithub) && (
+            <a
+              className={project.website ? 'pill primary visit-site' : 'text-link'}
+              href={project.website || project.repository || github}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {project.website ? 'Visit ' + new URL(project.website).hostname : project.repository ? 'View GitHub repository' : 'GitHub profile'}
+              <ArrowUpRight size={17} />
+            </a>
+          )}
         </div>
       </article>
     </dialog>

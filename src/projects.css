@@ -141,7 +141,7 @@
 }
 .project-page::before {
   z-index: 1;
-  background: linear-gradient(#020408a8, transparent 25%, transparent 42%, #06080bec 84%, #08090b);
+  background: linear-gradient(#020408c4, transparent 22%, transparent 48%, #06080bf2 78%, #08090b);
 }
 .project-page::after {
   z-index: 3;

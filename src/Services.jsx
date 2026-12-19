@@ -7,7 +7,7 @@ import { createSwarm } from './swarm'
 import { PredictionRobot, RobotMaterials } from './Robot'
 import './services.css'
 
-const websites = ['omar-ghazy', 'mm-home', 'misr-travelers-home']
+const demos = ['azure-cicd', 'aws-microservices', 'k8s-healing']
 
 function Assembly({ project, paused }) {
   const canvas = useRef(null)
@@ -74,7 +74,7 @@ function WebsiteDemo({ projects, current, setCurrent, open }) {
   }
   return (
     <div className="service-demo web-demo">
-      <button className="web-stage" aria-label={'Explore ' + project.title + ' website'}
+      <button className="web-stage" aria-label={'Explore project ' + project.title}
         aria-haspopup="dialog"
         onPointerDown={e => { touch.current = { id: e.pointerId, x: e.clientX, y: e.clientY } }}
         onPointerUp={swipe}
@@ -83,9 +83,9 @@ function WebsiteDemo({ projects, current, setCurrent, open }) {
         <Assembly project={project} paused={paused} key={project.id + run} />
       </button>
       <div className="demo-bar">
-        <button className="demo-arrow" onClick={() => step(-1)} aria-label="Previous website"><ArrowLeft /></button>
+        <button className="demo-arrow" onClick={() => step(-1)} aria-label="Previous project"><ArrowLeft /></button>
         <span className="example-name" aria-live="polite">{project.title}</span>
-        <button className="demo-arrow" onClick={() => step(1)} aria-label="Next website"><ArrowRight /></button>
+        <button className="demo-arrow" onClick={() => step(1)} aria-label="Next project"><ArrowRight /></button>
         <button className="swarm-pause" aria-label={paused ? 'Resume swarm' : 'Pause swarm'}
           onClick={() => setPaused(!paused)}>{paused ? <Play /> : <Pause />}</button>
         <button className="demo-replay" onClick={() => { setPaused(false); replay(i => i + 1) }}>
@@ -96,20 +96,20 @@ function WebsiteDemo({ projects, current, setCurrent, open }) {
   )
 }
 
-// Fit a straight line to sample weekly orders and extrapolate it for eight weeks.
-const orders = [61, 72, 64, 90, 84, 115, 93, 107, 102, 137, 126, 144]
-const mid = (orders.length - 1) / 2
-const mean = orders.reduce((sum, n) => sum + n, 0) / orders.length
-const slope = orders.reduce((sum, n, i) => sum + (i - mid) * (n - mean), 0)
-  / orders.reduce((sum, _, i) => sum + (i - mid) ** 2, 0)
-const projectOrders = weeks => Math.round(mean + slope * (mid + weeks))
+// Fit a straight line to sample weekly pod CPU load and extrapolate it for eight weeks.
+const loads = [61, 72, 64, 90, 84, 115, 93, 107, 102, 137, 126, 144]
+const mid = (loads.length - 1) / 2
+const mean = loads.reduce((sum, n) => sum + n, 0) / loads.length
+const slope = loads.reduce((sum, n, i) => sum + (i - mid) * (n - mean), 0)
+  / loads.reduce((sum, _, i) => sum + (i - mid) ** 2, 0)
+const projectLoad = weeks => Math.round(mean + slope * (mid + weeks))
 const point = (value, index) => [392 + index * 19, 349 - value]
-const history = orders.map(point)
+const history = loads.map(point)
 const historyPath = 'M' + history.join(' L')
 
 function Projection({ weeks }) {
-  const prediction = projectOrders(weeks)
-  const [x, y] = point(prediction, orders.length - 1 + weeks)
+  const prediction = projectLoad(weeks)
+  const [x, y] = point(prediction, loads.length - 1 + weeks)
   const [lastX, lastY] = history.at(-1)
   return (
     <g className="projection">
@@ -131,10 +131,10 @@ function Projection({ weeks }) {
           <circle cx={x} cy={y} r="6" fill="currentColor" stroke="white" strokeWidth="2" />
         </g>
       </g>
-      <text x="410" y="70" fill="currentColor" fontFamily="Plex" fontSize="21">SAMPLE FORECAST</text>
+      <text x="410" y="70" fill="currentColor" fontFamily="Plex" fontSize="21">POD LOAD FORECAST</text>
       <g className="prediction">
         <text key={weeks} className="order-total" x="405" y="143" fill="white" fontFamily="Space" fontSize="82" fontWeight="700">{prediction}</text>
-        <text x="554" y="142" fill="#efe8ff" fontFamily="Space" fontSize="34">orders</text>
+        <text x="554" y="142" fill="#efe8ff" fontFamily="Space" fontSize="34">mCPU</text>
       </g>
     </g>
   )
@@ -171,7 +171,7 @@ function ForecastDemo() {
         <Projection weeks={weeks} key={run} />
       </svg>
       <output htmlFor="weeks-ahead" className="sr-only">
-        Sample forecast for {horizon} ahead, {projectOrders(weeks)} orders
+        Projected cluster load for {horizon} ahead, {projectLoad(weeks)} millicores
       </output>
       <div className="demo-bar">
         <label htmlFor="weeks-ahead">{horizon} ahead</label>
@@ -190,7 +190,7 @@ function Service({ title, subject, example, open, children, description, variant
   return (
     <article ref={scene} className={'service ' + variant} data-active={active}>
       <div className="service-copy">
-        <span className="meta">{variant === 'web' ? '01 / Web development' : '02 / Machine learning'}</span>
+        <span className="meta">{variant === 'web' ? '01 / Cloud & DevOps' : '02 / Platform & AIOps'}</span>
         <h3>{title}<span>.</span></h3>
         <p>{description}</p>
         <div className="service-actions">
@@ -209,23 +209,23 @@ function Service({ title, subject, example, open, children, description, variant
 
 export default function Services({ projects, select, children }) {
   const [current, setCurrent] = useState(0)
-  const sites = websites.map(image => projects.find(p => p.image === image)).filter(Boolean)
+  const sites = demos.map(image => projects.find(p => p.image === image)).filter(Boolean)
   const ai = projects[0]
   if (!sites.length || !ai) return null
   const openSite = () => select(projects.indexOf(sites[current]))
   return (
-    <section id="services" data-name="Services" className="section">
+    <section id="expertise" data-name="Expertise" className="section">
       <RobotMaterials />
       <div className="wrap">
         {children}
-        <Service variant="web" title="Custom business websites"
-          subject="A custom website for my business" example={sites[current]} open={openSite}
-          description="I design and build websites around your business. Customers can browse products or book a service, and your team can manage everything from a dashboard.">
+        <Service variant="web" title="Cloud platforms & CI/CD"
+          subject="Cloud / DevOps collaboration" example={sites[current]} open={openSite}
+          description="I design cloud architectures and delivery pipelines: containerized workloads, Infrastructure as Code, secure promotions from staging to production, and observable Kubernetes platforms.">
           <WebsiteDemo projects={sites} current={current} setCurrent={setCurrent} open={openSite} />
         </Service>
-        <Service variant="ai" title="Custom AI models"
-          subject="An AI model for my business" example={ai} open={() => select(projects.indexOf(ai))}
-          description="I build models that use your sales history to forecast demand and help you plan when to restock.">
+        <Service variant="ai" title="Intelligent operations"
+          subject="Platform / AIOps collaboration" example={ai} open={() => select(projects.indexOf(ai))}
+          description="I build agents and forecasting loops that watch metrics, logs and traces — so clusters can anticipate saturation and heal before users feel it.">
           <ForecastDemo />
         </Service>
       </div>

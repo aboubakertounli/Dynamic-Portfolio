@@ -1,13 +1,13 @@
-#services {
+#expertise {
   padding: clamp(118px, 15svh, 164px) 0 clamp(76px, 9svh, 118px);
   background: linear-gradient(#060707, #0c0e0e 45%, #0b0b11 85%, #080809);
   scroll-margin-top: 0;
   border-top: 0;
   overflow: clip;
 }
-#services .heading { margin-bottom: clamp(18px, 3svh, 42px) }
-#services .heading h2 { font-size: clamp(52px, min(6.6vw, 9svh), 105px) }
-#services .note {
+#expertise .heading { margin-bottom: clamp(18px, 3svh, 42px) }
+#expertise .heading h2 { font-size: clamp(52px, min(6.6vw, 9svh), 105px) }
+#expertise .note {
   top: -.43em;
   font-size: clamp(40px, min(4.6vw, 6.4svh), 76px);
   white-space: nowrap;
@@ -190,8 +190,8 @@
   to { opacity: 1; transform: none }
 }
 @media (max-width: 935px) {
-  #services .wrap { max-width: 620px }
-  #services .heading { margin-bottom: 40px }
+  #expertise .wrap { max-width: 620px }
+  #expertise .heading { margin-bottom: 40px }
   .service, .service.ai { grid-template-columns: minmax(0, 1fr); gap: 20px }
   .service .service-demo { grid-area: 1/1 }
   .service-copy p { max-width: none }

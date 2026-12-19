@@ -46,7 +46,7 @@ function SignIn({ enter }) {
     <section className="access">
       <div className="access-art" aria-hidden="true">
         <ChromeRing />
-        <span>Your Name</span>
+        <span>Aboubaker Tounli</span>
       </div>
       <form onSubmit={login}>
         <div className="db-kicker"><LockKeyhole size={14} /> Owner access</div>
@@ -94,7 +94,7 @@ export default function Dashboard() {
     notify('')
   }
   useEffect(() => {
-    document.title = 'Portfolio dashboard · Your Name'
+    document.title = 'Portfolio dashboard · Aboubaker Tounli'
     request('session').then(enter).catch(err => {
       if (err.status !== 401) fail(err.message)
       setAccount(null)

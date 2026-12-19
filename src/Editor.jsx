@@ -59,8 +59,8 @@ export default function Editor({ item, projects, close, finish, expire, request 
         <div className="db-fields" hidden={confirm}>
           {field('title', role ? 'Role *' : 'Title *', paper ? 350 : 80, { required: true, wide: true })}
           {role && field('company', 'Company *', 120, { required: true })}
-          {kind === 'project' && field('field', 'Category *', 48, { required: true, placeholder: 'Full-stack development' })}
-          {field('year', (role ? 'Dates' : 'Year') + (original ? '' : ' *'), 48, { required: !original, placeholder: role ? 'Jan 2026 – Present' : '2026' })}
+          {kind === 'project' && field('field', 'Category *', 48, { required: true, placeholder: 'Cloud · DevOps · Kubernetes' })}
+          {field('year', (role ? 'Dates' : 'Year') + (original ? '' : ' *'), 48, { required: !original, placeholder: role ? 'Jul 2026 – Aug 2026' : '2026' })}
           {paper && <label>Related project
             <select name="projectId" defaultValue={item.projectId || ''} disabled={original}>
               <option value="">None</option>
@@ -70,7 +70,7 @@ export default function Editor({ item, projects, close, finish, expire, request 
           {kind === 'project' && field('summary', 'Card summary *', 220, { multi: true, required: true, rows: 2 })}
           {!paper && field('body', role ? 'Description *' : 'Project details', 4000, { multi: true, required: role, rows: 4 })}
           {kind === 'project' && <>
-            {field('stack', 'Technologies', 350, { wide: true, placeholder: 'React, Node.js, Python' })}
+            {field('stack', 'Technologies', 350, { wide: true, placeholder: 'Kubernetes, Terraform, Docker, AWS' })}
             {field('website', 'Website', 2048, { type: 'url', placeholder: 'https://' })}
             {field('repository', 'GitHub repository', 2048, { type: 'url', placeholder: 'https://github.com/' })}
           </>}

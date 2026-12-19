@@ -1,32 +1,31 @@
 import { useEffect, useRef } from 'react'
 import { useReducedMotion } from './useReducedMotion'
+import { FaAws } from 'react-icons/fa'
 import {
-  SiReact,
-  SiPython,
-  SiJavascript,
+  SiDocker,
+  SiKubernetes,
+  SiTerraform,
   SiGithub,
-  SiDavinciresolve,
-  SiLaravel,
-  SiTensorflow,
-  SiTailwindcss,
-  SiPytorch,
-  SiNodedotjs,
+  SiPython,
+  SiLinux,
+  SiPrometheus,
+  SiAnsible,
+  SiGitlab,
 } from 'react-icons/si'
 import './tools.css'
 
-// Anchors are relative to the title frame, not the viewport. This keeps the
-// middle of the cover free as the signature settles and the title is resized.
+// Class names keep the original layout anchors; icons match the Cloud / DevOps stack.
 const tools = [
-  [SiReact, 'react', 1.2, -17],
-  [SiJavascript, 'js', 0.68, 13],
-  [SiTensorflow, 'tensorflow', 0.88, -14],
+  [SiDocker, 'react', 1.2, -17],
+  [SiKubernetes, 'js', 0.68, 13],
+  [SiTerraform, 'tensorflow', 0.88, -14],
   [SiGithub, 'github', 1, 16],
   [SiPython, 'python', 1.13, -19],
-  [SiDavinciresolve, 'resolve', 1.04, 14],
-  [SiLaravel, 'laravel', 0.9, 18],
-  [SiTailwindcss, 'tailwind', 0.87, -18],
-  [SiNodedotjs, 'node', 0.98, 13],
-  [SiPytorch, 'torch', 0.82, -20],
+  [FaAws, 'resolve', 1.04, 14],
+  [SiLinux, 'laravel', 0.9, 18],
+  [SiPrometheus, 'tailwind', 0.87, -18],
+  [SiAnsible, 'node', 0.98, 13],
+  [SiGitlab, 'torch', 0.82, -20],
 ]
 
 export default function FloatingTools() {

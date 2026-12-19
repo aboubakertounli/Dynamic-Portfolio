@@ -8,3 +8,23 @@ tmp/
 .portfolio-template/
 admin.json
 entries.json
+
+# Personal CV — keep local, do not publish
+public/*.pdf
+public/CV_*
+
+# LinkedIn outreach pipeline (local secrets & personal data)
+chrome_profile/
+input/cv.pdf
+input/*.pdf
+!input/README.txt
+data/targets.csv
+data/targets_dry_run.csv
+data/queue.csv
+data/queue_sample_10.csv
+data/profile_enrichment*.json
+data/sender_state.json
+__pycache__/
+*.pyc
+.venv/
+venv/

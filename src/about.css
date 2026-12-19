@@ -138,14 +138,21 @@
   text-shadow: 0 2px 6px #000, 0 0 10px #000;
   border-radius: 20px;
 }
-.creator-links a:first-child {
+.creator-links a:first-child,
+.creator-links > div:first-child {
   translate: 0 -9svh;
 }
-.creator-links a:last-child {
+.creator-links a:last-child,
+.creator-links > div:last-child {
   translate: 0 9svh;
 }
 .creator-links a:is(:hover, :focus-visible) {
   color: var(--acid);
+}
+.cert-badges > div {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
 }
 .creator-links .text-link {
   gap: 5px;
@@ -187,7 +194,34 @@
   width: 61%;
   filter: drop-shadow(-3px -2px #25f4ee) drop-shadow(3px 3px #fe2c55);
 }
-.creator-links a:is(:hover, :focus-visible) .creator-icon {
+.creator-icon.linkedin {
+  --rim: #0a4f7a;
+  --glow: #0a66c244;
+  background: linear-gradient(145deg, #0a66c2, #004182 70%);
+}
+.creator-icon.email {
+  --rim: #4a5518;
+  --glow: #c4ff3240;
+  rotate: 10deg;
+  background: linear-gradient(145deg, #c4ff32, #6d8a14 68%);
+  color: #111;
+  font: 800 clamp(28px, 4vw, 64px)/1 Space, sans-serif;
+  animation-delay: -1.6s;
+}
+.creator-icon.aws {
+  --rim: #7a4a12;
+  --glow: #ff990044;
+  background: linear-gradient(145deg, #232f3e, #161e2b 55%, #ff9900 160%);
+}
+.creator-icon.azure {
+  --rim: #0a5ca8;
+  --glow: #0078d444;
+  rotate: 12deg;
+  background: linear-gradient(145deg, #50e6ff, #0078d4 48%, #004578);
+  animation-delay: -2.1s;
+}
+.creator-links a:is(:hover, :focus-visible) .creator-icon,
+.cert-badges > div:hover .creator-icon {
   rotate: 0deg;
   scale: 1.1;
   animation-play-state: paused;

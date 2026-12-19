@@ -170,6 +170,18 @@ nav a[aria-current]::after {
   border-color: #ffffff9e;
   transform: translateY(-2px);
 }
+.pill:disabled,
+.pill[aria-disabled='true'] {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+  pointer-events: none;
+}
+.text-link[aria-disabled='true'] {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+}
 .primary {
   background: var(--acid);
   color: #121212;
@@ -671,6 +683,19 @@ footer h2::before {
   font: 800 min(5vw, 10svh, 76px)/1.25 Poppins, sans-serif;
   margin-top: clamp(18px, min(3vw, 5svh), 50px);
   letter-spacing: -0.04em;
+}
+.contact-meta {
+  text-align: center;
+  margin-top: 14px;
+  font: 500 15px/1.5 Manrope, sans-serif;
+  color: #b7b9b7;
+}
+.contact-meta a {
+  color: inherit;
+  text-decoration: none;
+}
+.contact-meta a:hover {
+  color: #c4ff32;
 }
 .contact-type [role=status] {
   text-align: center;

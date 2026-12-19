@@ -161,15 +161,21 @@ footer::before {
 .selection.dragging {
   transition: none;
 }
+/* Single identity line under the Portfolio word. */
 .discipline {
   position: absolute;
-  top: 4.4cqw;
-  left: 6.15cqw;
+  top: auto;
+  bottom: 3.4cqw;
+  left: auto;
+  right: 6.15cqw;
+  max-width: 62%;
+  text-align: right;
   color: #f9f9f9;
   font:
     500 2.03cqw/1.15 Space,
     sans-serif;
   letter-spacing: -0.04em;
+  z-index: 2;
 }
 .discipline span {
   color: var(--acid);
@@ -458,9 +464,13 @@ footer::before {
     height: 92cqw;
   }
   .discipline {
-    font-size: 4.25cqw;
-    top: 7.3cqw;
+    font-size: 3.6cqw;
+    top: auto;
+    bottom: 5.2cqw;
     left: 7.6cqw;
+    right: 7.6cqw;
+    text-align: center;
+    max-width: none;
   }
   .word {
     font-size: 35cqw;

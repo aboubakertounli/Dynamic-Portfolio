@@ -1,15 +1,17 @@
 ﻿import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { Download, ArrowDown, ArrowUpRight } from 'lucide-react'
-import { background, cv } from './content'
+import { FaAws } from 'react-icons/fa'
+import { VscAzure } from 'react-icons/vsc'
+import { background, cv, cvEnabled } from './content'
 import { creatorProfiles, handle } from './creatorProfiles'
 import { useReducedMotion } from './useReducedMotion'
 import DotPortrait from './DotPortrait'
 import { clamp, ease, drawRoute } from './route'
 import './about.css'
 
-const stops = ['About me', 'Content creation', ...Object.keys(background)]
+const stops = ['About me', 'Focus', ...Object.keys(background)]
 const end = stops.length - 1
-const notes = ['Hello!', 'On camera', 'My toolkit', 'Studies', 'Training', 'In person']
+const notes = ['Hello!', 'What I chase', 'My toolkit', 'Spoken', 'Studies', 'Credentials', 'On stage']
 const number = (i) => String(i + 1).padStart(2, '0')
 const compact = window.matchMedia('(max-height: 615px), (max-width: 350px) and (max-height: 690px)')
 function subscribeSize(update) {
@@ -20,10 +22,24 @@ function subscribeSize(update) {
 function Intro() {
   return (
     <div className="bio">
-      <p>Introduce yourself and describe the kind of work you do.</p>
-      {cv && <a href={cv} download className="text-link">
-        Download CV <Download size={17} />
-      </a>}
+      <p>
+        I&apos;m <strong>Aboubaker Tounli</strong>, a final-year distributed systems engineering
+        student at INPT, specializing in Cloud Computing and DevOps approaches.
+      </p>
+      <p>
+        I design resilient cloud architectures, automate deployments with CI/CD and Infrastructure
+        as Code, and optimize Kubernetes workloads and infrastructure, turning complex ops into
+        scalable, cost-effective systems.
+      </p>
+      {cv && (cvEnabled ? (
+        <a href={cv} download className="text-link">
+          Download CV <Download size={17} />
+        </a>
+      ) : (
+        <span className="text-link" aria-disabled="true" title="CV download coming soon">
+          Download CV <Download size={17} />
+        </span>
+      ))}
     </div>
   )
 }
@@ -49,9 +65,30 @@ function CreatorLinks() {
   )
 }
 
+function CertificateBadges() {
+  return (
+    <div className="creator-links cert-badges" aria-hidden="true">
+      <div>
+        <span className="creator-icon aws">
+          <FaAws />
+        </span>
+        <span className="text-link">AWS</span>
+      </div>
+      <div>
+        <span className="creator-icon azure">
+          <VscAzure />
+        </span>
+        <span className="text-link">Azure</span>
+      </div>
+    </div>
+  )
+}
+
 function Stop({ index, active }) {
   const name = stops[index]
-  const creator = name === 'Content creation'
+  const focus = name === 'Focus'
+  const certs = name === 'Certificates'
+  const creator = (creatorProfiles.length > 0 && focus) || certs
   return (
     <article
       className={'route-stop wrap ' + (index % 2 ? 'on-right' : 'on-left') + (creator ? ' creator' : '')}
@@ -69,11 +106,16 @@ function Stop({ index, active }) {
         </div>
         {index === 0 ? (
           <Intro />
-        ) : creator ? (
+        ) : focus ? (
           <div className="bio">
-            <p>I write, film and edit short videos about AI, technology and personal growth.</p>
-            <p>Find my content on Instagram or TikTok.</p>
-            <p className="creator-handle">@{handle}</p>
+            <p>
+              I care about systems that stay up under pressure: clear architectures, automated
+              delivery, and infrastructure you can reason about.
+            </p>
+            <p>
+              What drives me is closing the gap between code and production — cloud platforms,
+              CI/CD, and Kubernetes done so teams ship faster without trading away reliability.
+            </p>
           </div>
         ) : (
           <dl>
@@ -87,7 +129,8 @@ function Stop({ index, active }) {
         )}
       </div>
       {index === 0 && <DotPortrait />}
-      {creator && <CreatorLinks />}
+      {creatorProfiles.length > 0 && focus && <CreatorLinks />}
+      {certs && <CertificateBadges />}
     </article>
   )
 }
@@ -124,7 +167,7 @@ export default function About() {
       if (cam === lastCamera) return
       lastCamera = cam
       // Keep the next waypoint label clear of the floating social icons.
-      const labelOpacity = ease((Math.abs(cam - stops.indexOf('Content creation')) - 0.25) / 0.35)
+      const labelOpacity = ease((Math.abs(cam - stops.indexOf('Certificates')) - 0.25) / 0.35)
       drawRoute(ctx, w, h, cam, stops, labelOpacity)
       if (staticView) return
       const index = Math.floor(cam + 0.57)
@@ -259,8 +302,10 @@ export default function About() {
           >
             {stops.map((stop, i) => (
               <button key={stop} aria-label={stop} aria-pressed={current === i} onClick={() => go(i)}>
-                {stop === 'Content creation' ? 'Content' : stop === 'Certificates' ? (
+                {stop === 'Certificates' ? (
                   <><span className="short-label">Certs</span><span className="full-label">Certificates</span></>
+                ) : stop === 'Languages' ? (
+                  <><span className="short-label">Langs</span><span className="full-label">Languages</span></>
                 ) : stop}
               </button>
             ))}
@@ -268,11 +313,11 @@ export default function About() {
           <button
             className="route-next"
             onClick={() => {
-              if (current === end) document.getElementById('services').scrollIntoView()
+              if (current === end) document.getElementById('expertise').scrollIntoView()
               else go(current + 1)
             }}
           >
-            {current === end ? 'Services' : staticView ? 'Next' : 'Scroll'} <ArrowDown size={16} />
+            {current === end ? 'Expertise' : staticView ? 'Next' : 'Scroll'} <ArrowDown size={16} />
           </button>
         </div>
       </div>

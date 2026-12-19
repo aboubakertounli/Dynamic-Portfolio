@@ -77,10 +77,7 @@ export default function Artboard() {
           className={'selection' + (dragging ? ' dragging' : '') + (scale > 101 ? ' enlarged' : '')}
           style={{ transform: 'scale(' + scale / 100 + ')' }}
         >
-          <p className="discipline">
-            AI Engineer <span>&amp;</span> Full-Stack Developer
-          </p>
-          <h1 aria-label="Your Name — Portfolio">
+          <h1 aria-label="Aboubaker TOUNLI — Cloud and DevOps Engineer — Portfolio">
             <span ref={word} aria-hidden="true" className="word">
               <span>
                 Po<i>r</i>t
@@ -90,7 +87,9 @@ export default function Artboard() {
               <span>lio</span>
             </span>
           </h1>
-          <p className="discipline">Your Name</p>
+          <p className="discipline">
+            Aboubaker TOUNLI <span>·</span> Cloud &amp; DevOps Engineer
+          </p>
           {handles.map(([dx, dy], i) => (
             <div
               key={i}
